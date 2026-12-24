@@ -1,0 +1,6 @@
+{
+  "name": "Stillwave",
+  "description": "A calm, adaptive meditation app landing page that personalizes every session around how you feel in real time.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

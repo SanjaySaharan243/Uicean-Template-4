@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-ink: #121210;
+  --color-ink-muted: #5C5954;
+  --color-ink-subtle: #8A867F;
+  --color-surface: #FFFFFF;
+  --color-surface-soft: #F7F6F3;
+  --color-surface-dark: #141412;
+  --color-amber-warm: #D4974D;
+  --color-coral-soft: #FCEAE6;
+  --color-coral-ink: #BE4B3A;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px;
+    background-color: #FFFFFF;
+    color: #121210;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+}
+
+/* Subtle photographic analog grain overlay for moody dark surfaces */
+.grain-overlay {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 0);
+  background-size: 24px 24px;
+  mix-blend-mode: overlay;
+  opacity: 0.22;
+}
+
+/* Custom accessible range input styling for mixer & scrubber */
+input[type="range"].stillwave-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].stillwave-range::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: 9999px;
+  background: rgba(18, 18, 16, 0.14);
+}
+
+input[type="range"].stillwave-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -5.5px;
+  border-radius: 9999px;
+  background: #121210;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].stillwave-range::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+input[type="range"].stillwave-range::-moz-range-track {
+  height: 3px;
+  border-radius: 9999px;
+  background: rgba(18, 18, 16, 0.14);
+}
+
+input[type="range"].stillwave-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #121210;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
+}
+
+/* Subtle breathing scale animation for guided demo modal */
+@keyframes breathePulse {
+  0%, 100% {
+    transform: scale(0.88);
+    opacity: 0.7;
+  }
+  45%, 55% {
+    transform: scale(1.14);
+    opacity: 1;
+  }
+}
+
+.animate-breathe {
+  animation: breathePulse 8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-breathe {
+    animation: none;
+  }
+}
